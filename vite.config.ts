@@ -1,12 +1,15 @@
 import { reactRouter } from "@react-router/dev/vite";
-import { sentryReactRouter, type SentryReactRouterBuildOptions } from "@sentry/react-router";
+import {
+  sentryReactRouter,
+  type SentryReactRouterBuildOptions,
+} from "@sentry/react-router";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
 const sentryConfig: SentryReactRouterBuildOptions = {
   org: "nose-ts",
-  project: "javascript-react",
+  project: "javascript-react-cg",
   // An auth token is required for uploading source maps;
   // store it in an environment variable to keep it secure.
   authToken: process.env.SENTRY_AUTH_TOKEN,

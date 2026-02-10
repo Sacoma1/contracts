@@ -5,6 +5,7 @@ import {
   ChipsDirective,
 } from "@syncfusion/ej2-react-buttons";
 import { cn, getFirstWord } from "lib/utils";
+import type { TripCardProps } from "~/index";
 
 const TripCard = ({
   id,
@@ -46,7 +47,7 @@ const TripCard = ({
                 cssClass={cn(
                   index === 1
                     ? "!bg-pink-50 !text-pink-500"
-                    : "!bg-success-50 !text-successs-700"
+                    : "!bg-success-50 !text-successs-700",
                 )}
               />
             ))}

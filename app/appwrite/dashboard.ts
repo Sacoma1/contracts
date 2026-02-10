@@ -1,6 +1,5 @@
 export const runtime = "nodejs";
 
-import { parseTripData } from "lib/utils";
 import { database, appwriteConfig } from "./client";
 
 interface Document {
@@ -24,14 +23,10 @@ export const getUsersAndTripsStats = async (): Promise<DashboardStats> => {
   ).toISOString();
   const endPrev = new Date(d.getFullYear(), d.getMonth(), 0).toISOString();
 
-  const [users, trips] = await Promise.all([
+  const [users] = await Promise.all([
     database.listDocuments(
       appwriteConfig.databaseId,
       appwriteConfig.usersCollectionId,
-    ),
-    database.listDocuments(
-      appwriteConfig.databaseId,
-      appwriteConfig.tripsCollectionId,
     ),
   ]);
 
@@ -59,21 +54,6 @@ export const getUsersAndTripsStats = async (): Promise<DashboardStats> => {
       currentMonth: filterByDate(
         filterUsersByRole("user"),
         "joinedAt",
-        startCurrent,
-        undefined,
-      ),
-      lastMonth: filterByDate(
-        filterUsersByRole("user"),
-        "joinedAt",
-        startPrev,
-        endPrev,
-      ),
-    },
-    totalTrips: trips.total,
-    tripsCreated: {
-      currentMonth: filterByDate(
-        trips.documents,
-        "createdAt",
         startCurrent,
         undefined,
       ),

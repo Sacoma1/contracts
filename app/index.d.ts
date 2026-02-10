@@ -1,3 +1,5 @@
+import type { Models } from "appwrite";
+
 declare interface BaseUser {
   id: string;
   name: string;
@@ -10,6 +12,8 @@ declare interface UserData extends BaseUser {
   itineraryCreated: number | string;
   status: "user" | "admin";
 }
+
+export type ContractDocument = Models.Document & contratctProps;
 
 declare type User = BaseUser;
 
@@ -155,4 +159,51 @@ declare interface TripFormData {
   budget: string;
   duration: number;
   groupType: string;
+}
+
+declare interface ContractFormData {
+  nContrato: string;
+  moneda: string;
+  terminoCon?: Date;
+  montoIni: number;
+  estatus?: string;
+  paridad: number;
+  claveSap: string;
+  rSocial: string;
+  rfc: string;
+  descripcion?: string;
+}
+
+type getAllContratctsResponse = {
+  allContracts: ContractDocument[];
+  total: number;
+};
+
+declare interface contratctProps {
+  contrato: string;
+  contratoTIpo: string;
+  contratista: string;
+  compuesta: string;
+  moneda: string;
+  descripcion?: string;
+  vigencia?: Date;
+  residente?: string;
+}
+
+declare interface TripFormData {
+  country: string;
+  travelStyle: string;
+  interest: string;
+  budget: string;
+  duration: number;
+  groupType: string;
+}
+
+declare interface TripCardProps {
+  id: string;
+  name: string;
+  location: string;
+  imageUrl: string;
+  tags: string[];
+  price: string;
 }

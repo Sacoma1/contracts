@@ -9,6 +9,8 @@ export const appwriteConfig = {
   databaseId: import.meta.env.VITE_DATABASE_ID,
   usersCollectionId: import.meta.env.VITE_APPWRITE_USERS_COLLECTION,
   tripsCollectionId: import.meta.env.VITE_APPWRITE_TRIPS_COLLECTION,
+  testCollection: import.meta.env.VITE_APPWRITE_TEST_COLLECTION,
+  contractsCollection: import.meta.env.VITE_APPWRITE_CONTRACTSCOLLECTION,
 };
 
 const client = new Client()

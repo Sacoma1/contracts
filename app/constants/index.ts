@@ -1,5 +1,6 @@
 import type { AxisModel } from "@syncfusion/ej2-react-charts";
 import { formatDate } from "lib/utils";
+import type { TripFormData } from "..";
 
 export const sidebarItems = [
   {
@@ -94,6 +95,15 @@ export const selectItems = [
   "interest",
   "budget",
 ] as (keyof TripFormData)[];
+
+// nContrato: "",
+// moneda: "",
+// montoIni: 0,
+// estatus: "",
+// paridad: 0,
+// claveSap: "",
+// rSocial: "",
+// rfc: "",
 
 export const comboBoxItems = {
   groupType: groupTypes,

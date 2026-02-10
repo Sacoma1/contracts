@@ -5,12 +5,7 @@ import TripCard from "components/TripCard";
 import { getAllUsers, getUser } from "~/appwrite/auth";
 
 import type { Route } from "./+types/dashboard";
-import {
-  getTripsByTravelStyle,
-  getUserGrowthPerDay,
-  getUsersAndTripsStats,
-} from "~/appwrite/dashboard";
-import { getAllTrips } from "~/appwrite/trips";
+
 import { parseTripData } from "lib/utils";
 import {
   Category,
@@ -23,56 +18,22 @@ import {
   SplineAreaSeries,
   Tooltip,
 } from "@syncfusion/ej2-react-charts";
-import { userXAxis, useryAxis } from "~/constants";
+import { dashboardStats, userXAxis, useryAxis } from "~/constants";
+import { getAllContratcts } from "~/appwrite/contracts";
+import type { getAllContratctsResponse } from "~/index";
 
 export const clientLoader = async () => {
-  const [
-    user,
-    dashboardStats,
-    trips,
-    userGrowth,
-    tripsByTravelStyle,
-    AllUsers,
-  ] = await Promise.all([
-    await getUser(),
-    await getUsersAndTripsStats(),
-    await getAllTrips(4, 0),
-    await getUserGrowthPerDay(),
-    await getTripsByTravelStyle(),
-    await getAllUsers(4, 0),
-  ]);
-
-  const allTrips = trips.allTrips.map(({ $id, tripDetail, imageUrls }) => ({
-    id: $id,
-    ...parseTripData(tripDetail),
-    imageUrls: imageUrls ?? [],
-  }));
-
-  const mapUsers: UsersItineraryCount[] = AllUsers.users.map((u) => ({
-    imageUrl: u.imageUrl,
-    name: u.name,
-    count: u.itineraryCount,
-  }));
-
-  return {
-    user,
-    dashboardStats,
-    allTrips,
-    userGrowth,
-    tripsByTravelStyle,
-    AllUsers: mapUsers,
-  };
+  const contracts = await getAllContratcts(4, 0);
+  return contracts;
 };
 
 const dashboard = ({ loaderData }: Route.ComponentProps) => {
-  const user = loaderData.user as User | null;
-  const { dashboardStats, allTrips, userGrowth, tripsByTravelStyle, AllUsers } =
-    loaderData;
+  const contracts = loaderData as getAllContratctsResponse | null;
 
   return (
     <main className="dashboard wrapper">
       <Header
-        title={`welcome ${user?.name ?? "Guest"}`}
+        title={"welcome User"}
         description="Track activity, trends and popular destinantion"
       />
       <section className="flex flex-col gap-6">
@@ -80,8 +41,8 @@ const dashboard = ({ loaderData }: Route.ComponentProps) => {
           <StatsCard
             headerTitle="Total Users"
             total={dashboardStats.totalUsers}
-            currentMonthCount={dashboardStats.usersJoined.currentMonth}
-            lastMonthCount={dashboardStats.usersJoined.lastMonth}
+            currentMonthCount={dashboardStats.usersJoin.currentMonth}
+            lastMonthCount={dashboardStats.usersJoin.lastMonth}
           />
           <StatsCard
             headerTitle="Total Trips"
@@ -98,51 +59,16 @@ const dashboard = ({ loaderData }: Route.ComponentProps) => {
         </div>
       </section>
       <section className="container">
-        <h1 className="text-xl font-semibold text-dark-100">Created Trips</h1>
+        <h1 className="text-xl font-semibold text-dark-100">
+          Contratos Activos
+        </h1>
         <div className="trip-grid">
-          {allTrips.map((t) => (
-            <TripCard
-              id={t.id.toString()}
-              key={t.id}
-              name={t.name!}
-              imageUrl={t.imageUrls}
-              location={t.itinerary?.[0]?.location ?? ""}
-              tags={[t.interests!, t.travelStyle!]}
-              price={t.estimatedPrice!}
-            />
+          {contracts?.allContracts.slice(0, 3).map((c) => (
+            <div>{c.contratista}</div>
           ))}
         </div>
       </section>
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <ChartComponent
-          id="chart-1"
-          primaryXAxis={userXAxis}
-          primaryYAxis={useryAxis}
-          title="User Growth"
-          tooltip={{ enable: true }}
-        >
-          <Inject
-            services={[
-              ColumnSeries,
-              SplineAreaSeries,
-              Category,
-              DataLabel,
-              Tooltip,
-            ]}
-          />
-          <SeriesCollectionDirective>
-            <SeriesDirective
-              dataSource={userGrowth}
-              xName="day"
-              yName="count"
-              type="Column"
-              name="Column"
-              columnWidth={0.3}
-              cornerRadius={{ topLeft: 10, topRight: 10 }}
-            />
-          </SeriesCollectionDirective>
-        </ChartComponent>
-      </section>
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-5">xc</section>
     </main>
   );
 };

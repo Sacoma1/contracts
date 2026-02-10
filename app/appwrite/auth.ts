@@ -37,7 +37,7 @@ export const storeUserData = async () => {
         email: user.email,
         name: user.name,
         imageUrl: profilePicture,
-        joinedAt: new Date().toISOString(),
+        $createdAt: new Date().toISOString(),
       },
     );
 
@@ -93,7 +93,7 @@ export const getUser = async () => {
       appwriteConfig.usersCollectionId,
       [
         Query.equal("accountId", user.$id),
-        Query.select(["name", "email", "imageUrl", "joinedAt", "accountId"]),
+        Query.select(["name", "email", "imageUrl", "$createdAt", "accountId"]),
       ],
     );
 

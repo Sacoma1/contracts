@@ -1,15 +1,15 @@
-export const runtime = 'nodejs'
+export const runtime = "nodejs";
 
 import { ComboBoxComponent } from "@syncfusion/ej2-react-dropdowns";
 import Header from "components/Header";
 import type { Route } from "./+types/create-trip";
 import { comboBoxItems, selectItems } from "~/constants";
 import { cn, formatKey } from "lib/utils";
-import {
-  LayerDirective,
-  LayersDirective,
-  MapsComponent,
-} from "@syncfusion/ej2-react-maps";
+// import {
+//   LayerDirective,
+//   LayersDirective,
+//   MapsComponent,
+// } from "@syncfusion/ej2-react-maps";
 import { useState } from "react";
 import { world_map } from "~/constants/world_map";
 import { ButtonComponent } from "@syncfusion/ej2-react-buttons";
@@ -40,13 +40,15 @@ const CreateTrip = ({ loaderData }: Route.ComponentProps) => {
   const countries = loaderData as Country[];
   const navigate = useNavigate();
 
-  const [formData, setFormData] = useState<TripFormData>({
-    country: countries[0]?.name || "",
-    travelStyle: "",
-    interest: "",
-    budget: "",
-    duration: 0,
-    groupType: "",
+  const [formData, setFormData] = useState<ContractFormData>({
+    nContrato: "",
+    moneda: "",
+    montoIni: 0,
+    estatus: "",
+    paridad: 0,
+    claveSap: "",
+    rSocial: "",
+    rfc: "",
   });
 
   const [error, setError] = useState<string | null>(null);
@@ -55,7 +57,10 @@ const CreateTrip = ({ loaderData }: Route.ComponentProps) => {
   /* =======================
      Handlers
   ======================= */
-  const handleChange = (key: keyof TripFormData, value: string | number) => {
+  const handleChange = (
+    key: keyof ContractFormData,
+    value: string | number,
+  ) => {
     setFormData((prev) => ({ ...prev, [key]: value }));
   };
 
@@ -65,19 +70,16 @@ const CreateTrip = ({ loaderData }: Route.ComponentProps) => {
     setError(null);
 
     if (
-      !formData.country ||
-      !formData.travelStyle ||
-      !formData.interest ||
-      !formData.budget ||
-      !formData.groupType
+      !formData.nContrato ||
+      !formData.moneda ||
+      !formData.montoIni ||
+      !formData.estatus ||
+      !formData.paridad ||
+      !formData.claveSap ||
+      !formData.rSocial ||
+      !formData.rfc
     ) {
       setError("Please provide values for all fields");
-      setLoading(false);
-      return;
-    }
-
-    if (formData.duration < 1 || formData.duration > 10) {
-      setError("Duration must be between 1 and 10 days");
       setLoading(false);
       return;
     }
@@ -94,12 +96,12 @@ const CreateTrip = ({ loaderData }: Route.ComponentProps) => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          country: formData.country,
-          numberOfDays: formData.duration,
-          travelStyle: formData.travelStyle,
-          interests: formData.interest,
-          budget: formData.budget,
-          groupType: formData.groupType,
+          nContrato: formData.nContrato,
+          moneda: formData.moneda,
+          montoIni: formData.montoIni,
+          estatus: formData.estatus,
+          paridad: formData.paridad,
+          claveSap: formData.claveSap,
           userId: user.$id,
         }),
       });
@@ -127,24 +129,18 @@ const CreateTrip = ({ loaderData }: Route.ComponentProps) => {
     value: country.value,
   }));
 
-  const mapData = [
-    {
-      country: formData.country,
-      color: "#EA382E",
-      coordinates: countries.find((c) => c.name === formData.country)
-        ?.coordinates,
-    },
-  ];
-
   return (
     <main className="flex flex-col gap-10 pb-20 wrapper">
-      <Header title="Add a new trip" description="View and edit travel plans" />
+      <Header
+        title="Agrega un nuevo contrato"
+        description="Agrega y edita contratos existentes"
+      />
 
       <section className="mt-2.5 wrapper-md">
         <form className="trip-form" onSubmit={handleSubmit}>
           {/* Country */}
           <div>
-            <label htmlFor="country">Country</label>
+            <label htmlFor="country">No. orden</label>
             <ComboBoxComponent
               id="country"
               dataSource={countryData}
@@ -172,13 +168,16 @@ const CreateTrip = ({ loaderData }: Route.ComponentProps) => {
 
           {/* Duration */}
           <div>
-            <label htmlFor="duration">Duration</label>
+            <label htmlFor="duration">Monto inicial</label>
             <input
               type="number"
-              id="duration"
+              id="montoIni"
               className="form-input"
-              placeholder="Number of days"
-              onChange={(e) => handleChange("duration", Number(e.target.value))}
+              placeholder="Monto inical"
+              onChange={(e) => handleChange("montoIni", Number(e.target.value))}
+              min={0}
+              step={10000}
+              disabled={formData.montoIni < 0}
             />
           </div>
 
@@ -204,23 +203,7 @@ const CreateTrip = ({ loaderData }: Route.ComponentProps) => {
           ))}
 
           {/* Map */}
-          <div>
-            <label>Location on the world map</label>
-            <MapsComponent>
-              <LayersDirective>
-                <LayerDirective
-                  shapeData={world_map}
-                  dataSource={mapData}
-                  shapePropertyPath="name"
-                  shapeDataPath="country"
-                  shapeSettings={{
-                    colorValuePath: "color",
-                    fill: "#e5e5e5",
-                  }}
-                />
-              </LayersDirective>
-            </MapsComponent>
-          </div>
+          <div></div>
 
           {error && <p className="error">{error}</p>}
 

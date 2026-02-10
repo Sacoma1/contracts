@@ -3,7 +3,7 @@ import { startTransition, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { HydratedRouter } from "react-router/dom";
 Sentry.init({
-  dsn: "https://0a1aafda0f4f7e788aee9be69082005c@o4509476641374208.ingest.us.sentry.io/4510615292149761",
+  dsn: "https://358a8a213f9bd29357dcea805e517786@o4509476641374208.ingest.us.sentry.io/4510820308156416",
   // Adds request headers and IP for users, for more info visit:
   // https://docs.sentry.io/platforms/javascript/guides/react-router/configuration/options/#sendDefaultPii
   sendDefaultPii: true,
@@ -27,7 +27,7 @@ Sentry.init({
   // We recommend adjusting this value in production
   // Learn more at
   // https://docs.sentry.io/platforms/javascript/guides/react-router/configuration/options/#traces-sample-rate
-  tracesSampleRate: 1.0, //  Capture 100% of the transactions
+  tracesSampleRate: 1.0,
   // Set `tracePropagationTargets` to declare which URL(s) should have trace propagation enabled
   tracePropagationTargets: [/^\//, /^https:\/\/yourserver\.io\/api/],
   // Capture Replay for 10% of all sessions,
@@ -42,6 +42,6 @@ startTransition(() => {
     document,
     <StrictMode>
       <HydratedRouter />
-    </StrictMode>
+    </StrictMode>,
   );
 });

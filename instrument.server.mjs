@@ -1,7 +1,7 @@
 import * as Sentry from "@sentry/react-router";
 import { nodeProfilingIntegration } from "@sentry/profiling-node";
 Sentry.init({
-  dsn: "https://0a1aafda0f4f7e788aee9be69082005c@o4509476641374208.ingest.us.sentry.io/4510615292149761",
+  dsn: "https://358a8a213f9bd29357dcea805e517786@o4509476641374208.ingest.us.sentry.io/4510820308156416",
   // Adds request headers and IP for users, for more info visit:
   // https://docs.sentry.io/platforms/javascript/guides/react-router/configuration/options/#sendDefaultPii
   sendDefaultPii: true,

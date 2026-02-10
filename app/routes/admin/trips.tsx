@@ -2,7 +2,7 @@ export const runtime = "nodejs";
 
 import Header from "components/Header";
 import { parseTripData } from "lib/utils";
-import { getAllTrips, getTripById } from "~/appwrite/trips";
+
 import type { Route } from "./+types/trips";
 import { useSearchParams, type LoaderFunctionArgs } from "react-router";
 import TripCard from "components/TripCard";
@@ -14,21 +14,9 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const url = new URL(request.url);
   const page = parseInt(url.searchParams.get("page") || "1", 10);
   const offset = (page - 1) * limit;
-
-  const { allTrips, total } = await getAllTrips(limit, offset);
-
-  return {
-    trips: allTrips.map(({ $id, tripDetail, imageUrls }) => ({
-      id: $id,
-      ...parseTripData(tripDetail),
-      imageUrls: imageUrls ?? [],
-    })),
-    total,
-  };
 };
 
 const Trips = ({ loaderData }: Route.ComponentProps) => {
-  const trips = loaderData.trips as Trip[] | [];
   const [searchParams] = useSearchParams();
   const initialPage = Number(searchParams.get("page") || "1");
 
@@ -51,37 +39,6 @@ const Trips = ({ loaderData }: Route.ComponentProps) => {
         <h1 className="p-25-semibold text-dark-100 mb-4">
           Manage Create Trips
         </h1>
-        <div className="trip-grid mb-4">
-          {trips.map(
-            ({
-              id,
-              name,
-              location,
-              imageUrls,
-              itinerary,
-              interests,
-              travelStyle,
-              estimatedPrice,
-            }) => (
-              <TripCard
-                key={id}
-                id={id}
-                name={name}
-                imageUrl={imageUrls[0]}
-                location={itinerary?.[0]?.location ?? ""}
-                tags={[interests, travelStyle]}
-                price={estimatedPrice}
-              />
-            ),
-          )}
-        </div>
-        <PagerComponent
-          totalRecordsCount={loaderData.total}
-          pageSize={8}
-          currentPage={currentPage}
-          click={(args) => handlePageChange(args.currentPage)}
-          cssClass="!mb-4"
-        />
       </section>
     </main>
   );
