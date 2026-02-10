@@ -15,6 +15,7 @@ import { world_map } from "~/constants/world_map";
 import { ButtonComponent } from "@syncfusion/ej2-react-buttons";
 import { account } from "~/appwrite/client";
 import { useNavigate } from "react-router";
+import type { CreateTripResponse } from "~/index";
 
 /* =======================
    Loader (countries)
@@ -175,9 +176,8 @@ const CreateTrip = ({ loaderData }: Route.ComponentProps) => {
               className="form-input"
               placeholder="Monto inical"
               onChange={(e) => handleChange("montoIni", Number(e.target.value))}
-              min={0}
+              min={1}
               step={10000}
-              disabled={formData.montoIni < 0}
             />
           </div>
 

@@ -207,3 +207,14 @@ declare interface TripCardProps {
   tags: string[];
   price: string;
 }
+
+declare interface CreateTripResponse {
+  id?: string;
+}
+
+declare interface Country {
+  name: string;
+  coordinates: [number, number];
+  value: string;
+  openStreetMap?: string;
+}
